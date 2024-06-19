@@ -9,7 +9,7 @@ SYNOPSIS
        z [-chlrtx] [regex1 regex2 ... regexn]
 
 AVAILABILITY
-       bash, zsh
+       bash, zsh, csh
 
 DESCRIPTION
        Tracks your most used directories, based on 'frecency'.
