@@ -101,7 +101,7 @@ NOTES
        pleted in the shell.
 
        Internally, z decides you've requested a completion if the  last  argu-
-       ment  passed  is  an  absolute  path to an existing directory. This may
+       meant  passed  is  an  absolute  path to an existing directory. This may
        cause unexpected behavior if the last argument to z begins with /.
 
 ENVIRONMENT
