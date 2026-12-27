@@ -52,6 +52,22 @@ _z() {
         return 0
     }
 
+    _z_remove () {
+        [ -f "$datafile" ] || return 0
+
+        local tempfile
+        tempfile=$(\mktemp "$datafile.XXXXXXXX") || return
+
+        if \cp -p "$datafile" "$tempfile" &&
+            Z_REMOVE_PATH="$PWD" \awk -F'|' '$1 != ENVIRON["Z_REMOVE_PATH"]' "$datafile" >| "$tempfile" &&
+            \env mv -f "$tempfile" "$datafile"; then
+            return 0
+        fi
+
+        \env rm -f "$tempfile"
+        return 1
+    }
+
     # add entries
     if [ "$1" = "--add" ]; then
         shift
@@ -128,7 +144,7 @@ _z() {
                     l) list=1;;
                     r) typ="rank";;
                     t) typ="recent";;
-                    x) \sed -i -e "\:^${PWD}|.*:d" "$datafile";;
+                    x) _z_remove; return $?;;
                 esac; opt=${opt:1}; done;;
              *) fnd="$fnd${fnd:+ }$1";;
         esac; last=$1; [ "$#" -gt 0 ] && shift; done
